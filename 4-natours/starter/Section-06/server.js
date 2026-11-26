@@ -4,6 +4,12 @@ const dns = require('dns');
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
+process.on('uncaughtException', (err) => {
+  console.log(`UNHANDLED EXCEPTION!, Shutting down...`);
+  console.log(err.name, err.message);
+  process.exit(1);
+});
+
 dotenv.config({ path: './config.env' });
 const app = require('./app');
 
@@ -29,8 +35,8 @@ const server = app.listen(PORT, () =>
 // console.log(process.env);
 
 process.on('unhandledRejection', (err) => {
-  console.log(err.name, err.message);
   console.log(`UNHANDLED REJECTION!, Shutting down...`);
+  console.log(err.name, err.message);
   server.close(() => {
     process.exit(1);
   });
