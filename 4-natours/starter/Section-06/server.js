@@ -18,9 +18,20 @@ mongoose
   })
   .catch((err) => {
     console.log(`DB connection failed: ${err}`);
+    throw err;
   });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server is listening on port: ${PORT}...`));
+const server = app.listen(PORT, () =>
+  console.log(`Server is listening on port: ${PORT}...`),
+);
 
 // console.log(process.env);
+
+process.on('unhandledRejection', (err) => {
+  console.log(err.name, err.message);
+  console.log(`UNHANDLED REJECTION!, Shutting down...`);
+  server.close(() => {
+    process.exit(1);
+  });
+});
