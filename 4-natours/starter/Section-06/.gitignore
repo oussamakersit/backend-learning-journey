@@ -1,3 +1,2 @@
 /node_modules
-config.env
-git commit -m "chore: remove node_modules from tracking"
+.config.env
