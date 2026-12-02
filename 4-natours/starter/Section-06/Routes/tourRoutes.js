@@ -17,7 +17,7 @@ router.route('/monthly-plan/:year').get(tourController.getMontlyPlan);
 
 router
   .route('/')
-  .get(authController.protect ,tourController.getAllTours)
+  .get(authController.protect, tourController.getAllTours)
   .post(tourController.createTour);
 router
   .route('/:id')
