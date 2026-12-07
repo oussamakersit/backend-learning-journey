@@ -120,7 +120,7 @@ exports.forgetPassword = catchAsync(async (req, res, next) => {
 
   try {
     // 4- Send email
-    await sendEmail({
+    sendEmail({
       email: user.email,
       subject: "Your password reset token (valid for 10 min)",
       message,
