@@ -8,7 +8,7 @@ router.post('/signup', authController.signup);
 router.post('/login', authController.login);
 
 router.post('/forgetPassowrd', authController.forgetPassword);
-router.post('/resetPassowrd', authController.restPassword);
+router.patch('/resetPassowrd/:token', authController.restPassword);
 
 router
   .route('/')
