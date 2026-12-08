@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const { promisify } = require('util');
 const jwt = require('jsonwebtoken');
 const User = require('./../models/userModel');
@@ -145,4 +146,31 @@ exports.forgetPassword = catchAsync(async (req, res, next) => {
   }
 });
 
-exports.restPassword = (req, res, next) => { }
+exports.restPassword = catchAsync(async (req, res, next) => {
+  // 1- Get user based on the token
+  const hashedToken = crypto.createHash('sha256').update(req.params.token).digest('hex')
+
+  const user = await User.findOne({ passwordResetToken: hashedToken, passwordResetExpires: { $gt: Date.now() /** Ensure the password reset token has not expired yet. */ } })
+
+  // 2- If token has not expired, and there is user, set the password
+  if (!user) {
+    return next(new AppError(`Token is invalid or has expired`, 400))
+  };
+
+  user.password = req.body.password;
+  user.passwordConfirm = req.body.passwordConfirm;
+  user.passwordResetToken = undefined;
+  user.passwordResetExpires = undefined;
+  await user.save();
+
+  // 3- Update changePasswordAt property for the use
+
+  // 4- Log the user in
+  const token = signToken(user._id);
+  
+  res.status(200).json({
+    status: "success",
+    token,
+  })
+
+})
