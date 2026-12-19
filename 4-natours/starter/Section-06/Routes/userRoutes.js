@@ -10,6 +10,8 @@ router.post('/login', authController.login);
 router.post('/forgetPassowrd', authController.forgetPassword);
 router.patch('/resetPassowrd/:token', authController.restPassword);
 
+router.patch('/updateMyPassword', authController.protect, authController.updatePassword);
+
 router
   .route('/')
   .get(userController.getAllUsers)
